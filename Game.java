@@ -72,7 +72,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 					g2d.setFont(new Font("Arial", Font.BOLD, 30));
 					g2d.setColor(Color.RED);
 					g2d.drawString("Once Upon Fantasy ", getWidth()/2-150, getHeight() / 2 - 100);
-					g2d.drawString("Click to Characters", getWidth()/2-100, getHeight() / 2);
+					g2d.drawString("Click to select Hero", getWidth()/2-100, getHeight() / 2);
 					break;
 
 
@@ -98,15 +98,39 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 							g2d.drawImage(BackgroundH.getImage(), 0,0, getWidth(), getHeight(), this);
 							g2d.setFont(new Font("Arial", Font.BOLD, 30));
 							g2d.setColor(Color.RED);
-							g2d.drawString("You Win!", getWidth()/2-100, getHeight() / 2 - 100);
+							g2d.drawString("You Win(1/4)", getWidth()/2-100, getHeight() / 2 - 100);
 							g2d.drawString("Score: " + score, getWidth()/2-100, getHeight() / 2);
 							break;
+
+							case '2':
+								g2d.drawImage(BackgroundH.getImage(), 0,0, getWidth(), getHeight(), this);
+								g2d.setFont(new Font("Arial", Font.BOLD, 30));
+								g2d.setColor(Color.RED);
+								g2d.drawString("You Win(2/4)", getWidth()/2-100, getHeight() / 2 - 100);
+								g2d.drawString("Score: " + score, getWidth()/2-100, getHeight() / 2);
+								break;
+
+								case '3':
+									g2d.drawImage(BackgroundH.getImage(), 0,0, getWidth(), getHeight(), this);
+									g2d.setFont(new Font("Arial", Font.BOLD, 30));
+									g2d.setColor(Color.RED);
+									g2d.drawString("You Win(3/4)", getWidth()/2-100, getHeight() / 2 - 100);
+									g2d.drawString("Score: " + score, getWidth()/2-100, getHeight() / 2);
+									break;
+
+									case '4':
+										g2d.drawImage(BackgroundH.getImage(), 0,0, getWidth(), getHeight(), this);
+										g2d.setFont(new Font("Arial", Font.BOLD, 30));
+										g2d.setColor(Color.RED);
+										g2d.drawString("You Win(4/4)", getWidth()/2-100, getHeight() / 2 - 100);
+										g2d.drawString("Score: " + score, getWidth()/2-100, getHeight() / 2);
+										break;
 
 						case 'L':	
 	
 							g2d.setFont(new Font("Arial", Font.BOLD, 30));
 							g2d.setColor(Color.RED);
-							g2d.drawString("I'm Defeated Enter!", getWidth()/2-100, getHeight() / 2 - 100);
+							g2d.drawString("I've Been Defeated! Click to Continue", getWidth()/2-100, getHeight() / 2 - 100);
 							g2d.drawString("Score: " + score, getWidth()/2-100, getHeight() / 2);
 							break;
 
@@ -125,8 +149,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 		}
 
 	private void checkCollisions() {
-			// TODO Auto-generated method stub
-			throw new UnsupportedOperationException("Unimplemented method 'checkCollisions'");
+			Rectangle basketRect = new Rectangle 
 		}
 
 	private void charactersMove() {
@@ -134,10 +157,11 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 			throw new UnsupportedOperationException("Unimplemented method 'charactersMove'");
 		}
 
-	private void drawCharacters(Graphics g2d) {
-			// TODO Auto-generated method stub
-			throw new UnsupportedOperationException("Unimplemented method 'drawCharacters'");
+	public void drawCharacters(Graphics g2d) {
+		for (Characters c : displayChars) {
+			g2d.drawImage(c.getPic().getImage(), c.getX(), c.getY(), c.getWidth(), c.getHeight(), this);
 		}
+	}
 
 	private void getHealingPositions(Graphics g2d) {
 			// TODO Auto-generated method stub
@@ -146,6 +170,8 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 
 	@Override
 	public void keyPressed(KeyEvent e) {
+		
+
 	}
 
 	@Override
@@ -158,6 +184,12 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 
 	@Override
 	public void mouseClicked(MouseEvent e) {
+		if(screen == 'S'|| screen == 'W'|| screen == 'L'){
+			screen = 'G';
+			score = 0;
+			lives = 3;
+		}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+
 	}
 
 	@Override
@@ -182,6 +214,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 
 	@Override
 	public void mouseMoved(MouseEvent e) {
+		Characters mainChar = displayChars.get(0);
 
 		//mainChar.setX(e.getX());
 	}

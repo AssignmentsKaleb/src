@@ -2,71 +2,26 @@ import javax.swing.ImageIcon;
 import java.awt.Graphics;
 public class Characters {
     
-private static int x;
-public int y;
-private int w;
-private int h;
-private int mana, health, speed, damage;
-private ImageIcon pic;
+
+public  int mana, health, speed, damage, dx, x, y, width, height;
+public ImageIcon pic;
 
 
-    public Characters(int x, int y, ImageIcon pic, int range, int attack, int health, int mana){
-        this.x = x;
-        this.y = y;
-        this.w = 50;
-        this.h = 50;
-        this.pic = pic;
-        this.mana = mana;
-        this.health = health;
-        this.damage = attack;
-        this.speed = range;
-    }
-public Characters(ImageIcon imageIcon, int pic2, int attack, int range, int health2, int mana2) {
-        this(0, 0, imageIcon, range, attack, health2, mana2);
-    }
-public Characters(ImageIcon imageIcon, int y2, int i, int range, int attack, int health2, Weapon weapon) {
-    this(0, 0, imageIcon, range, attack, health2, i);
-}
-public void drawChar(Graphics g2d){
-    g2d.drawImage(pic.getImage(), x, y, w, h, null);
-}
-
-    public int getX() {
-        return x;
+    public Characters(ImageIcon pic, int range, int attack, int health, int mana, int height){
+      x = 650;
+      y = 350;
+      pic = new ImageIcon("Beast.png");
+      pic = new ImageIcon("Swordsman.png");
+      pic = new ImageIcon("Longsword.png");
+      width = 100;
+      height = 100;
+      dx = 0;
+      
     }
 
 
-    public void setX(int x) {
-        this.x = x;
-    }
-
-
-    public int getY() {
-        return y;
-    }
-
-
-    public void setY(int y) {
-        this.y = y;
-    }
-
-
-    public int getW() {
-        return w;
-    }
-
-
-    public void setW(int w) {
-        this.w = w;
-    }
-
-
-    public int getHeight1() {
-        return h;
-    }
-
-    public void setH(int h) {
-        this.h = h;
+    public Characters(int x2, int y2, ImageIcon imageIcon, int range, int attack, int health2, int mana2) {
+        //TODO Auto-generated constructor stub
     }
 
 
@@ -108,9 +63,66 @@ public void drawChar(Graphics g2d){
     public void setDamage(int damage) {
         this.damage = damage;
     }
-    public int getHeight() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getHeight'");
+
+
+    public int getDx() {
+        return dx;
     }
-    
+
+
+    public void setDx(int dx) {
+        this.dx = dx;
+    }
+
+
+    public int getX() {
+        return x;
+    }
+
+
+    public void setX(int x) {
+        this.x = x;
+    }
+
+
+    public int getY() {
+        return y;
+    }
+
+
+    public void setY(int y) {
+        this.y = y;
+    }
+
+
+    public int getWidth() {
+        return width;
+    }
+
+
+    public void setWidth(int width) {
+        this.width = width;
+    }
+
+
+    public int getHeight() {
+        return height;
+    }
+
+
+    public void setHeight(int height) {
+        this.height = height;
+    }
+
+
+    public ImageIcon getPic() {
+        return pic;
+    }
+
+
+    public void setPic(ImageIcon pic) {
+        this.pic = pic;
+    }
+
+
 }

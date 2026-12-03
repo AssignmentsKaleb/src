@@ -15,7 +15,7 @@ public class Healing{
     }
 
     public boolean collidesWith(Characters c){
-        return this.x < c.getX() + c.getW() &&
+        return this.x < c.getX() + c.getWidth() &&
                 this.x + this.width > c.getX() &&
                 this.y < c.getY() + c.getHeight() &&
                 this.y + this.height > c.getY();

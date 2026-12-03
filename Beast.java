@@ -10,6 +10,9 @@ public class Beast extends Characters{
         pic = new ImageIcon("Beast\\Beast.png");
         super(new ImageIcon("Beast.png"),50,150,35,700,150);
         super.setX(100);
+        dx = 0;
+        width = 100;
+        height = 100;
     }
     public Beast(int x, int y, ImageIcon pic, int range, int attack, int health, int mana, int height){
         super(x,y,new ImageIcon("Beast.png"),range,attack,health,mana);
