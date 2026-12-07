@@ -14,7 +14,7 @@ public class Healing{
         pic = new ImageIcon("Healing.png");
     }
 
-    public boolean collidesWith(Characters c){
+    public boolean collidesWith(Character c){
         return this.x < c.getX() + c.getWidth() &&
                 this.x + this.width > c.getX() &&
                 this.y < c.getY() + c.getHeight() &&

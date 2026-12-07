@@ -149,7 +149,18 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 		}
 
 	private void checkCollisions() {
-			Rectangle basketRect = new Rectangle 
+			Rectangle CharacterRect = new Rectangle();
+
+			for (int i = 0; i < HealingPositions.size(); i++) {
+				Healing h = HealingPositions.get(i);
+				Rectangle HealingRect = new Rectangle(h.getX(), h.getY(), h.getWidth(), h.getHeight());
+
+				if (CharacterRect.intersects(HealingRect)) {
+					HealingPositions.remove(i);
+					i--;
+					score += 10;
+				}
+			}
 		}
 
 	private void charactersMove() {
@@ -170,6 +181,9 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 
 	@Override
 	public void keyPressed(KeyEvent e) {
+		if (key == 13){
+			screen = 'G';
+		}
 		
 
 	}
@@ -184,11 +198,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 
 	@Override
 	public void mouseClicked(MouseEvent e) {
-		if(screen == 'S'|| screen == 'W'|| screen == 'L'){
-			screen = 'G';
-			score = 0;
-			lives = 3;
-		}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+		                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
 
 	}
 
@@ -214,7 +224,8 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 
 	@Override
 	public void mouseMoved(MouseEvent e) {
-		Characters mainChar = displayChars.get(0);
+		Character character = new Character("Swordsman.png", 0, 0, 0, 0, 0);
+		character.setX(e.getX());
 
 		//mainChar.setX(e.getX());
 	}

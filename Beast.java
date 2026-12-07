@@ -1,6 +1,6 @@
 import javax.swing.ImageIcon;
 
-public class Beast extends Characters{
+public class Beast extends Character{
 
     private int x,y,dx,width,height,range,attack,health,mana;
     private ImageIcon pic;
