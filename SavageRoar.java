@@ -1,13 +1,13 @@
 
 import javax.swing.ImageIcon;
 
-public class SavageRoar  extends Characters{
+public class SavageRoar  extends Character{
     public SavageRoar(){
-        super(new ImageIcon("SavageRoar.png"),50,150,35,700,150);
+        super();
         super.setX(100);
     }
     public SavageRoar(int x, int y, ImageIcon pic, int range, int attack, int health, int mana){
-        super(x,y,new ImageIcon("SavageRoar.png"),range,attack,health,mana);
+        super();
     }
 
     public String toString(){

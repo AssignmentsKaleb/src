@@ -8,14 +8,14 @@ public class Beast extends Character{
         x = 650;
         y = 350;
         pic = new ImageIcon("Beast\\Beast.png");
-        super(new ImageIcon("Beast.png"),50,150,35,700,150);
+        super();
         super.setX(100);
         dx = 0;
         width = 100;
         height = 100;
     }
     public Beast(int x, int y, ImageIcon pic, int range, int attack, int health, int mana, int height){
-        super(x,y,new ImageIcon("Beast.png"),range,attack,health,mana);
+        super();
         this.height = height;
     }
     public int getX() {

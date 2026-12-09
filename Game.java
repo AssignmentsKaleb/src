@@ -11,7 +11,8 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 	private BufferedImage back;
 	private int key,timer, counter, score, lives;
 	private char screen;
-	private ArrayList<Characters> displayChars;
+
+	private ArrayList<Character> displayChars;
 	private ArrayList <Knife> KnivesPositions;
 	private ArrayList <Magic> MagicPositions;
 	private ArrayList <Healing> HealingPositions;
@@ -32,6 +33,17 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 		 BackgroundH = new ImageIcon("BackgroundH.png");
 		
 		screen = 'S';
+		screen = 'G';
+		screen = 'W';
+		screen = '2';
+		screen = '3';
+		screen = '4';
+	
+		
+		counter = 0;
+		score = 0;
+		lives = 3;
+		displayChars = new ArrayList<Character>();
 
 
 
@@ -57,23 +69,17 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 			
 			switch(screen){
 
-		
-			
-				//if (timer% 10 == 0){ if timer>=2000) g2d.drawString("Fantasy Time", 400, 150);
-				//timer++;
-				//if(timer% 10 == 0)
-				//if(timer>=3000)
-				//g2d.drawstring("Enter",400,200);
-
 			
 				
 				case 'S':
 					g2d.drawImage(BackgroundH.getImage(), 0, 0, getWidth(), getHeight(), this);
 					g2d.setFont(new Font("Arial", Font.BOLD, 30));
 					g2d.setColor(Color.RED);
-					g2d.drawString("Once Upon Fantasy ", getWidth()/2-150, getHeight() / 2 - 100);
-					g2d.drawString("Click to select Hero", getWidth()/2-100, getHeight() / 2);
+					g2d.drawString("Once Upon Fantasy ", getWidth()/2-150, getHeight() / 2 - 50);
+					g2d.drawString("Enter To Begin", getWidth()/2-100, getHeight() / 2);
 					break;
+
+					
 
 
 					case 'G':
@@ -83,8 +89,10 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 						getMagicPositions(g2d);
 						getKnifePositions(g2d);
 
-			            drawCharacters(g2d);
-						charactersMove();
+			            drawCharacter(g2d);
+						drawMagic(g2d);
+						drawKnife(g2d);
+						drawHealing(g2d);
 
 						checkCollisions();
 
@@ -126,112 +134,20 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 										g2d.drawString("Score: " + score, getWidth()/2-100, getHeight() / 2);
 										break;
 
-						case 'L':	
-	
-							g2d.setFont(new Font("Arial", Font.BOLD, 30));
-							g2d.setColor(Color.RED);
-							g2d.drawString("I've Been Defeated! Click to Continue", getWidth()/2-100, getHeight() / 2 - 100);
-							g2d.drawString("Score: " + score, getWidth()/2-100, getHeight() / 2);
-							break;
-
+						
 			}
 
-		}
-	
-	private void getMagicPositions(Graphics g2d) {
-			// TODO Auto-generated method stub
-			throw new UnsupportedOperationException("Unimplemented method 'getMagicPositions'");
-		}
-
-	private void getKnifePositions(Graphics g2d) {
-			// TODO Auto-generated method stub
-			throw new UnsupportedOperationException("Unimplemented method 'getKnifePositions'");
-		}
-
-	private void checkCollisions() {
-			Rectangle CharacterRect = new Rectangle();
-
-			for (int i = 0; i < HealingPositions.size(); i++) {
-				Healing h = HealingPositions.get(i);
-				Rectangle HealingRect = new Rectangle(h.getX(), h.getY(), h.getWidth(), h.getHeight());
-
-				if (CharacterRect.intersects(HealingRect)) {
-					HealingPositions.remove(i);
-					i--;
-					score += 10;
+			}
+			private void drawCharacter(Graphics g2d) {
+			  
+				for (Character c : displayChars) {
+					g2d.drawImage(c.getPic().getImage(), c.getX(), c.getY(), c.getWidth(), c.getHeight(), null);
 				}
 			}
-		}
 
-	private void charactersMove() {
-			// TODO Auto-generated method stub
-			throw new UnsupportedOperationException("Unimplemented method 'charactersMove'");
-		}
-
-	public void drawCharacters(Graphics g2d) {
-		for (Characters c : displayChars) {
-			g2d.drawImage(c.getPic().getImage(), c.getX(), c.getY(), c.getWidth(), c.getHeight(), this);
-		}
-	}
-
-	private void getHealingPositions(Graphics g2d) {
-			// TODO Auto-generated method stub
-			throw new UnsupportedOperationException("Unimplemented method 'getHealingPositions'");
-		}
-
-	@Override
-	public void keyPressed(KeyEvent e) {
-		if (key == 13){
-			screen = 'G';
-		}
 		
 
-	}
-
-	@Override
-	public void keyReleased(KeyEvent e) {
-	}
-
-	@Override
-	public void keyTyped(KeyEvent e) {
-	}
-
-	@Override
-	public void mouseClicked(MouseEvent e) {
-		                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
-
-	}
-
-	@Override
-	public void mouseEntered(MouseEvent e) {
-	}
-
-	@Override
-	public void mouseExited(MouseEvent e) {
-	}
-
-	@Override
-	public void mousePressed(MouseEvent e) {
-	}
-
-	@Override
-	public void mouseReleased(MouseEvent e) {
-	}
-
-	@Override
-	public void mouseDragged(MouseEvent e) {
-	}
-
-	@Override
-	public void mouseMoved(MouseEvent e) {
-		Character character = new Character("Swordsman.png", 0, 0, 0, 0, 0);
-		character.setX(e.getX());
-
-		//mainChar.setX(e.getX());
-	}
-	
-	  
-public void paint(Graphics g) {
+			public void paint(Graphics g) {
 		Graphics2D twoDgraph = (Graphics2D) g;
 
 		if (back == null) {
@@ -275,9 +191,8 @@ public void paint(Graphics g) {
 	}
 
 	public void drawHealing(Graphics g2d) {
-		if (HealingPositions == null) {
-			return;
-		}
+
+		
 		for (Healing h : HealingPositions) {
 			g2d.drawImage(h.getPic().getImage(), h.getX(), h.getY(), h.getWidth(), h.getHeight(), null);
 			h.setDy(2);
@@ -288,9 +203,146 @@ public void paint(Graphics g) {
 		if (index >= 0 && index < healingPositions.size()) {
 			healingPositions.remove(index);
 		}
+
+		
 	}
-}
-			
+
+	public void drawMagic(Graphics g2d) {
+		for (Magic m : MagicPositions) {
+			g2d.drawImage(m.getPic().getImage(), m.getX(), m.getY(), m.getWidth(), m.getHeight(), null);
+			m.setDy(2);
+		}
+	}
+	  
+	public void removeMagic(ArrayList<Magic> magicPositions, int index) {
+		if (index >= 0 && index < magicPositions.size()) {
+			magicPositions.remove(index);
+		}
+	}
+
+	public void drawKnife(Graphics g2d) {
+		for (Knife k : KnivesPositions) {
+			g2d.drawImage(k.getPic().getImage(), k.getX(), k.getY(), k.getWidth(), k.getHeight(), null);
+			k.setDy(2);
+		}
+	}
+	public void removeKnife(ArrayList<Knife> knifePositions, int index) {
+		if (index >= 0 && index < knifePositions.size()) {
+			knifePositions.remove(index);
+		}
+	}
+
+	
+	
 	
 
+	
+	
+	private void getMagicPositions(Graphics g2d) {
+			if(counter % 200 == 0){
+				int screenWidth = Toolkit.getDefaultToolkit().getScreenSize().width;
+				int padding = 10;
+				int randX = padding + (int)(Math.random() * (screenWidth - 40 - 2 * padding));
+				MagicPositions.add(new Magic(randX));
+			}
+		}
+
+	private void getKnifePositions(Graphics g2d) {
+			if(counter % 350 == 0){
+				int screenWidth = Toolkit.getDefaultToolkit().getScreenSize().width;
+				int padding = 10;
+				int randX = padding + (int)(Math.random() * (screenWidth - 40 - 2 * padding));
+				KnivesPositions.add(new Knife(randX));
+			}
+		}
+
+	private void checkCollisions() {
+			Rectangle CharacterRect = new Rectangle();
+
+			for (int i = 0; i < HealingPositions.size(); i++) {
+				Healing h = HealingPositions.get(i);
+				Rectangle HealingRect = new Rectangle(h.getX(), h.getY(), h.getWidth(), h.getHeight());
+
+				if (CharacterRect.intersects(HealingRect)) {
+					HealingPositions.remove(i);
+					i--;
+					lives +=1;
+				}
+			}
+
+		
+			}
+public void drawUltimateAttack(Graphics g2d) {
+			if (score >= 10) {
+				g2d.drawString("PRESS U FOR ULTIMATE ATTACK", getWidth()/2-100, getHeight() / 2);
+			}
+		}
+
+
+	{}
+	
+	
+		
+			
+
+	private void getHealingPositions(Graphics g2d) {
+			if(counter % 150 == 0){
+				int screenWidth = Toolkit.getDefaultToolkit().getScreenSize().width;
+				int padding = 10;
+				int randX = padding + (int)(Math.random() * (screenWidth - 40 - 2 * padding));
+				HealingPositions.add(new Healing(randX));
+			}
+		}
+
+	@Override
+	public void keyPressed(KeyEvent e) {
+	}
+		
+		
+
+	
+
+	@Override
+	public void keyReleased(KeyEvent e) {
+	}
+
+	@Override
+	public void keyTyped(KeyEvent e) {
+	}
+
+	@Override
+	public void mouseClicked(MouseEvent e) {
+		                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+
+	}
+
+	@Override
+	public void mouseEntered(MouseEvent e) {
+	}
+
+	@Override
+	public void mouseExited(MouseEvent e) {
+	}
+
+	@Override
+	public void mousePressed(MouseEvent e) {
+	}
+
+	@Override
+	public void mouseReleased(MouseEvent e) {
+	}
+
+	@Override
+	public void mouseDragged(MouseEvent e) {
+	}
+
+	@Override
+	public void mouseMoved(MouseEvent e) {
+		Character character = new Character();
+		character.setX(e.getX());
+
+		
+	}
+}
+	  
 	
