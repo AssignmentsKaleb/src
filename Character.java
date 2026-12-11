@@ -7,9 +7,9 @@ public class Character{
 
         x = 650;
         y = 350;
+        pic = new ImageIcon("Longsword.png");
         pic = new ImageIcon("Beast.png");
         pic = new ImageIcon("Swordsman.png");
-        pic = new ImageIcon("Longsword.png");
         width = 100;
         height = 100;
         dx = 0;

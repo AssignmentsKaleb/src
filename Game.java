@@ -9,14 +9,36 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 	
 	
 	private BufferedImage back;
-	private int key,timer, counter, score, lives;
+	private int timer, counter, score, lives;
 	private char screen;
+	
 
 	private ArrayList<Character> displayChars;
 	private ArrayList <Knife> KnivesPositions;
 	private ArrayList <Magic> MagicPositions;
 	private ArrayList <Healing> HealingPositions;
 	private ImageIcon BackgroundH;
+	private final ImageIcon[] characterOptionImages = { // I ALLOWED AI TO CREATE CHARACTER SELECT SCREEN
+		new ImageIcon("Longsword.png"),
+		new ImageIcon("Beast.png"),
+		new ImageIcon("Swordsman.png")
+	};
+	private final ImageIcon[] characterAbilityImages = { // I ALLOWEDAI TO CREATE CHARACTER ABILITY'S WITHIN THE GAME
+		new ImageIcon("Longsword Strike.png"),
+		new ImageIcon("SavageRoar.png"),
+		new ImageIcon("Unyielding Charge.png")
+	};
+	private final String[] characterOptionNames = {"Longsword", "Beast", "Swordsman"};// I ALLOWED AI TO CREATE CHARACTER SELECT SCREEN
+	private ImageIcon selectedAbilityImage;
+	private int abilityX, abilityY;
+	private boolean abilityTriggered, abilityActive;
+
+	private static final int CHARACTER_CARD_WIDTH = 340;
+	private static final int CHARACTER_CARD_HEIGHT = 400;
+	private static final int CHARACTER_CARD_GAP = 40;
+	private static final int ABILITY_SIZE = 150;
+	private static final int ABILITY_SPEED = 6;
+	// AI Character Select Screen Ends Here
 	
 
 
@@ -28,26 +50,22 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 		
 		this.addMouseListener(this);
 		this.addMouseMotionListener(this);
-		new Thread(this).start();
 		
 		 BackgroundH = new ImageIcon("BackgroundH.png");
 		
 		screen = 'S';
-		screen = 'G';
-		screen = 'W';
-		screen = '2';
-		screen = '3';
-		screen = '4';
+
+		timer = 0;
 	
 		
 		counter = 0;
 		score = 0;
 		lives = 3;
 		displayChars = new ArrayList<Character>();
+		displayChars.add(new Character());
+		KnivesPositions = new ArrayList<Knife>();
 
-
-
-		
+		new Thread(this).start();
 		
 	}
 	
@@ -75,8 +93,10 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 					g2d.drawImage(BackgroundH.getImage(), 0, 0, getWidth(), getHeight(), this);
 					g2d.setFont(new Font("Arial", Font.BOLD, 30));
 					g2d.setColor(Color.RED);
-					g2d.drawString("Once Upon Fantasy ", getWidth()/2-150, getHeight() / 2 - 50);
-					g2d.drawString("Enter To Begin", getWidth()/2-100, getHeight() / 2);
+					break;
+
+				case 'C':
+					drawCharacterSelect(g2d);
 					break;
 
 					
@@ -95,6 +115,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 						drawHealing(g2d);
 
 						checkCollisions();
+						drawUltimateAttack(g2d);
 
 						g2d.setColor(Color.RED);
 						g2d.setFont(new Font("Arial", Font.BOLD, 24));
@@ -102,19 +123,30 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 						g2d.drawString("Lives: " + lives, 10, 60);
 						break;
 
+						case 'L':
+							g2d.drawImage(BackgroundH.getImage(), 0, 0, getWidth(), getHeight(), this);
+							g2d.setFont(new Font("Arial", Font.BOLD, 30));
+							g2d.setColor(Color.RED);
+							g2d.drawString("Game Over", getWidth() / 2 - 100, getHeight() / 2 - 50);
+							g2d.drawString("Score: " + score, getWidth() / 2 - 100, getHeight() / 2);
+							break;
+
 						case 'W':
 							g2d.drawImage(BackgroundH.getImage(), 0,0, getWidth(), getHeight(), this);
 							g2d.setFont(new Font("Arial", Font.BOLD, 30));
 							g2d.setColor(Color.RED);
-							g2d.drawString("You Win(1/4)", getWidth()/2-100, getHeight() / 2 - 100);
+							g2d.drawString("You Win(1/4 Increasing Difficulty)", getWidth()/2-100, getHeight() / 2 - 100);
 							g2d.drawString("Score: " + score, getWidth()/2-100, getHeight() / 2);
 							break;
+
+							case 'I':
+
 
 							case '2':
 								g2d.drawImage(BackgroundH.getImage(), 0,0, getWidth(), getHeight(), this);
 								g2d.setFont(new Font("Arial", Font.BOLD, 30));
 								g2d.setColor(Color.RED);
-								g2d.drawString("You Win(2/4)", getWidth()/2-100, getHeight() / 2 - 100);
+								g2d.drawString("You Win(2/4 Increasing Difficulty)", getWidth()/2-100, getHeight() / 2 - 100);
 								g2d.drawString("Score: " + score, getWidth()/2-100, getHeight() / 2);
 								break;
 
@@ -122,7 +154,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 									g2d.drawImage(BackgroundH.getImage(), 0,0, getWidth(), getHeight(), this);
 									g2d.setFont(new Font("Arial", Font.BOLD, 30));
 									g2d.setColor(Color.RED);
-									g2d.drawString("You Win(3/4)", getWidth()/2-100, getHeight() / 2 - 100);
+									g2d.drawString("You Win(3/4 Increasing Difficulty)", getWidth()/2-100, getHeight() / 2 - 100);
 									g2d.drawString("Score: " + score, getWidth()/2-100, getHeight() / 2);
 									break;
 
@@ -130,7 +162,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 										g2d.drawImage(BackgroundH.getImage(), 0,0, getWidth(), getHeight(), this);
 										g2d.setFont(new Font("Arial", Font.BOLD, 30));
 										g2d.setColor(Color.RED);
-										g2d.drawString("You Win(4/4)", getWidth()/2-100, getHeight() / 2 - 100);
+										g2d.drawString("You Win(4/4 Maximum Difficulty)", getWidth()/2-100, getHeight() / 2 - 100);
 										g2d.drawString("Score: " + score, getWidth()/2-100, getHeight() / 2);
 										break;
 
@@ -138,9 +170,81 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 			}
 
 			}
+               //AI Generated Character Select Screen Code
+			private void drawCharacterSelect(Graphics g2d) {
+				g2d.drawImage(BackgroundH.getImage(), 0, 0, getWidth(), getHeight(), this);
+
+				int totalWidth = characterOptionImages.length * CHARACTER_CARD_WIDTH
+						+ (characterOptionImages.length - 1) * CHARACTER_CARD_GAP;
+				int firstCardX = (getWidth() - totalWidth) / 2;
+				int cardY = (getHeight() - CHARACTER_CARD_HEIGHT) / 2;
+				//AI GENERATED CHARACTER SELECT SCREEN CODE
+
+				g2d.setColor(Color.WHITE);
+				g2d.setFont(new Font("Arial", Font.BOLD, 48));
+				String title = "Choose Your Character";
+				FontMetrics titleMetrics = g2d.getFontMetrics();
+				g2d.drawString(title, (getWidth() - titleMetrics.stringWidth(title)) / 2, cardY - 100);
+
+				g2d.setFont(new Font("Arial", Font.PLAIN, 28));
+				String prompt = "Click a character to begin";
+				FontMetrics promptMetrics = g2d.getFontMetrics();
+				g2d.drawString(prompt, (getWidth() - promptMetrics.stringWidth(prompt)) / 2, cardY - 45);
+				//AI GENERATED CHARACTER SELECT SCREEN CODE 
+
+				for (int i = 0; i < characterOptionImages.length; i++) {
+					int cardX = firstCardX + i * (CHARACTER_CARD_WIDTH + CHARACTER_CARD_GAP);
+					g2d.setColor(new Color(25, 30, 45));
+					g2d.fillRoundRect(cardX, cardY, CHARACTER_CARD_WIDTH, CHARACTER_CARD_HEIGHT, 24, 24);
+					g2d.setColor(Color.WHITE);
+					g2d.drawRoundRect(cardX, cardY, CHARACTER_CARD_WIDTH, CHARACTER_CARD_HEIGHT, 24, 24);
+					//AI GENERATED CHARACTER SELECT SCREEN CODE
+
+					drawCenteredImage(g2d, characterOptionImages[i],
+							cardX + 20, cardY + 20, CHARACTER_CARD_WIDTH - 40, 300);
+
+					g2d.setFont(new Font("Arial", Font.BOLD, 28));
+					FontMetrics nameMetrics = g2d.getFontMetrics();
+					String name = characterOptionNames[i];
+					g2d.drawString(name, cardX + (CHARACTER_CARD_WIDTH - nameMetrics.stringWidth(name)) / 2,
+							cardY + 365);
+				} //AI GENERATED CHARACTER SELECT SCREEN CODE
+			}
+
+			private void drawCenteredImage(Graphics g2d, ImageIcon icon, int x, int y, int width, int height) {
+				int imageWidth = icon.getIconWidth();
+				int imageHeight = icon.getIconHeight();
+				if (imageWidth <= 0 || imageHeight <= 0) {
+					return;
+				}
+
+				double scale = Math.min((double) width / imageWidth, (double) height / imageHeight);
+				int drawWidth = (int) (imageWidth * scale);
+				int drawHeight = (int) (imageHeight * scale);
+				g2d.drawImage(icon.getImage(), x + (width - drawWidth) / 2,
+						y + (height - drawHeight) / 2, drawWidth, drawHeight, this);
+			}  //AI CHARACTER SELECT SCREEN CODE 
+
+			private int getCharacterOptionAt(int x, int y) {
+				int totalWidth = characterOptionImages.length * CHARACTER_CARD_WIDTH
+						+ (characterOptionImages.length - 1) * CHARACTER_CARD_GAP;
+				int firstCardX = (getWidth() - totalWidth) / 2;
+				int cardY = (getHeight() - CHARACTER_CARD_HEIGHT) / 2;
+                   //AI GENERATED CHARACTER SELECT SCREEN CODE
+				for (int i = 0; i < characterOptionImages.length; i++) {
+					int cardX = firstCardX + i * (CHARACTER_CARD_WIDTH + CHARACTER_CARD_GAP);
+					if (new Rectangle(cardX, cardY, CHARACTER_CARD_WIDTH, CHARACTER_CARD_HEIGHT).contains(x, y)) {
+						return i;
+					}
+				}
+				return -1;
+				//AI GENERATED CHARACTER SELECT SCREEN CODE ENDS HERE
+			}
+
 			private void drawCharacter(Graphics g2d) {
 			  
 				for (Character c : displayChars) {
+					c.setY(Math.max(0, getHeight() - c.getHeight() - 20));
 					g2d.drawImage(c.getPic().getImage(), c.getX(), c.getY(), c.getWidth(), c.getHeight(), null);
 				}
 			}
@@ -149,6 +253,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 
 			public void paint(Graphics g) {
 		Graphics2D twoDgraph = (Graphics2D) g;
+		
 
 		if (back == null) {
 			back = (BufferedImage) createImage(getWidth(), getHeight());
@@ -164,12 +269,20 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 		Graphics g2d = back.createGraphics();
 		g2d.clearRect(0, 0, getSize().width, getSize().height);
 		screen(g2d);
+if (screen == 'S'){
+	if(timer % 10 == 0){
+		
+	}
+	if (timer>=800)
+		g2d.drawString("Some Fantasy", 800, 500);
+	timer++;
+	if (timer>=1200)
+		g2d.drawString("Press to Begin", 1000, 550);
+	
 
+}
 		if (screen == 'G') {
-			if (counter % 300 == 0) {
-				int randX = 10 + (int) (Math.random() * (getWidth() - 40));
-				HealingPositions.add(new Healing(randX));
-			}
+
 
 			for (int i = 0; i < HealingPositions.size(); i++) {
 				Healing h = HealingPositions.get(i);
@@ -179,11 +292,6 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 					HealingPositions.remove(i);
 					i--;
 				}
-			}
-
-			if (counter % 190 == 0) {
-				int randX = 10 + (int) (Math.random() * (getWidth() - 40));
-				MagicPositions.add(new Magic(randX));
 			}
 		}
 
@@ -196,6 +304,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 		for (Healing h : HealingPositions) {
 			g2d.drawImage(h.getPic().getImage(), h.getX(), h.getY(), h.getWidth(), h.getHeight(), null);
 			h.setDy(2);
+			h.move();
 		}
 	}
 
@@ -211,6 +320,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 		for (Magic m : MagicPositions) {
 			g2d.drawImage(m.getPic().getImage(), m.getX(), m.getY(), m.getWidth(), m.getHeight(), null);
 			m.setDy(2);
+			m.move();
 		}
 	}
 	  
@@ -223,7 +333,8 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 	public void drawKnife(Graphics g2d) {
 		for (Knife k : KnivesPositions) {
 			g2d.drawImage(k.getPic().getImage(), k.getX(), k.getY(), k.getWidth(), k.getHeight(), null);
-			k.setDy(2);
+			k.setDy(8);
+			k.move();
 		}
 	}
 	public void removeKnife(ArrayList<Knife> knifePositions, int index) {
@@ -239,7 +350,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 	
 	
 	private void getMagicPositions(Graphics g2d) {
-			if(counter % 200 == 0){
+			if(counter % 600 == 0){
 				int screenWidth = Toolkit.getDefaultToolkit().getScreenSize().width;
 				int padding = 10;
 				int randX = padding + (int)(Math.random() * (screenWidth - 40 - 2 * padding));
@@ -248,7 +359,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 		}
 
 	private void getKnifePositions(Graphics g2d) {
-			if(counter % 350 == 0){
+			if(counter % 100 == 0){
 				int screenWidth = Toolkit.getDefaultToolkit().getScreenSize().width;
 				int padding = 10;
 				int randX = padding + (int)(Math.random() * (screenWidth - 40 - 2 * padding));
@@ -257,26 +368,71 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 		}
 
 	private void checkCollisions() {
-			Rectangle CharacterRect = new Rectangle();
+		Character player = displayChars.get(0);
+		Rectangle characterRect = new Rectangle(
+				player.getX(), player.getY(), player.getWidth(), player.getHeight());
 
-			for (int i = 0; i < HealingPositions.size(); i++) {
-				Healing h = HealingPositions.get(i);
-				Rectangle HealingRect = new Rectangle(h.getX(), h.getY(), h.getWidth(), h.getHeight());
+		for (int i = 0; i < HealingPositions.size(); i++) {
+			Healing h = HealingPositions.get(i);
+			Rectangle healingRect = new Rectangle(h.getX(), h.getY(), h.getWidth(), h.getHeight());
 
-				if (CharacterRect.intersects(HealingRect)) {
-					HealingPositions.remove(i);
-					i--;
-					lives +=1;
-				}
-			}
-
-		
-			}
-public void drawUltimateAttack(Graphics g2d) {
-			if (score >= 10) {
-				g2d.drawString("PRESS U FOR ULTIMATE ATTACK", getWidth()/2-100, getHeight() / 2);
+			if (characterRect.intersects(healingRect)) {
+				HealingPositions.remove(i);
+				i--;
+				lives++;
 			}
 		}
+
+		for (int i = 0; i < MagicPositions.size(); i++) {
+			Magic m = MagicPositions.get(i);
+			Rectangle magicRect = new Rectangle(m.getX(), m.getY(), m.getWidth(), m.getHeight());
+
+			if (characterRect.intersects(magicRect)) {
+				MagicPositions.remove(i);
+				i--;
+				score++;
+				if (score == 10) {
+					startUltimateAttack();
+				}
+			}
+		}
+
+		for (int i = 0; i < KnivesPositions.size(); i++) {
+			Knife k = KnivesPositions.get(i);
+			Rectangle knifeRect = new Rectangle(k.getX(), k.getY(), k.getWidth(), k.getHeight());
+
+			if (characterRect.intersects(knifeRect)) {
+				KnivesPositions.remove(i);
+				i--;
+				lives--;
+			}
+		}
+
+		if (lives <= 0) {
+			lives = 0;
+			screen = 'L';
+		}
+	}
+	private void startUltimateAttack() { //USED AI FOR CHARACTER ABILITY'S WITHIN THE GAME
+		if (!abilityTriggered && selectedAbilityImage != null) {
+			Character player = displayChars.get(0);
+			abilityX = player.getX() + (player.getWidth() - ABILITY_SIZE) / 2;
+			abilityY = player.getY() - ABILITY_SIZE;
+			abilityTriggered = true;
+			abilityActive = true;
+		}
+	}
+
+	private void drawUltimateAttack(Graphics g2d) {
+		if (abilityActive) {
+			g2d.drawImage(selectedAbilityImage.getImage(), abilityX, abilityY,
+					ABILITY_SIZE, ABILITY_SIZE, this);
+			abilityY -= ABILITY_SPEED;
+			if (abilityY + ABILITY_SIZE < 0) {
+				abilityActive = false;
+			} // AI CODE ENDS HERE FOR CHARACTER ABILITY'S WITHIN THE GAME
+		}
+	}
 
 
 	{}
@@ -286,7 +442,7 @@ public void drawUltimateAttack(Graphics g2d) {
 			
 
 	private void getHealingPositions(Graphics g2d) {
-			if(counter % 150 == 0){
+			if(counter % 300 == 0){
 				int screenWidth = Toolkit.getDefaultToolkit().getScreenSize().width;
 				int padding = 10;
 				int randX = padding + (int)(Math.random() * (screenWidth - 40 - 2 * padding));
@@ -296,7 +452,9 @@ public void drawUltimateAttack(Graphics g2d) {
 
 	@Override
 	public void keyPressed(KeyEvent e) {
-	}
+		
+		}
+	
 		
 		
 
@@ -312,8 +470,25 @@ public void drawUltimateAttack(Graphics g2d) {
 
 	@Override
 	public void mouseClicked(MouseEvent e) {
-		                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
-
+		if(screen == 'S'){
+			screen = 'C';
+		} else if (screen == 'C') {
+			int selectedOption = getCharacterOptionAt(e.getX(), e.getY());
+			if (selectedOption >= 0) {
+				Character character = displayChars.get(0);
+				character.setPic(characterOptionImages[selectedOption]);
+				character.setX((getWidth() - character.getWidth()) / 2);
+				selectedAbilityImage = characterAbilityImages[selectedOption];
+				abilityTriggered = false;
+				abilityActive = false;
+				screen = 'G';
+				lives = 5;
+				score = 0;
+			}
+			if(screen == 'L'){
+				screen = 'S';
+			}
+		}
 	}
 
 	@Override
@@ -338,10 +513,10 @@ public void drawUltimateAttack(Graphics g2d) {
 
 	@Override
 	public void mouseMoved(MouseEvent e) {
-		Character character = new Character();
-		character.setX(e.getX());
-
-		
+		if (screen == 'G') {
+			Character character = displayChars.get(0);
+			character.setX(e.getX());
+		}
 	}
 }
 	  

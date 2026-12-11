@@ -68,5 +68,7 @@ public class Healing{
     public void setPic(ImageIcon pic) {
         this.pic = pic;
     }
-
+public void move(){
+    y+= dy;
+}
 }

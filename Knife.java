@@ -14,7 +14,12 @@ public class Knife{
     }
 
     public Knife(int randX){
-
+        x = randX;
+        y = 150;
+        dy = 0;
+        width = 40;
+        height = 40;
+        pic = new ImageIcon("Knife.png");
     }
     public int getX() {
         return x;
