@@ -7,7 +7,7 @@ public class Knife{
     public Knife(){
         x = 150;
         y = 150;
-        dy = 0;
+        dy = 3;
         width = 40;
         height = 40;
         pic = new ImageIcon("Knife.png");
@@ -16,7 +16,7 @@ public class Knife{
     public Knife(int randX){
         x = randX;
         y = 150;
-        dy = 0;
+        dy = 5;
         width = 40;
         height = 40;
         pic = new ImageIcon("Knife.png");

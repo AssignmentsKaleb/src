@@ -12,7 +12,9 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 	private int timer, counter, score, lives;
 	private char screen;
 	
-
+    private Pictures Goblin;
+	private Pictures Gremlin;
+	private Pictures Boss;
 	private ArrayList<Character> displayChars;
 	private ArrayList <Knife> KnivesPositions;
 	private ArrayList <Magic> MagicPositions;
@@ -38,6 +40,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 	private static final int CHARACTER_CARD_GAP = 40;
 	private static final int ABILITY_SIZE = 150;
 	private static final int ABILITY_SPEED = 6;
+	private static final int MAX_LIVES = 7;
 	// AI Character Select Screen Ends Here
 	
 
@@ -54,6 +57,9 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 		 BackgroundH = new ImageIcon("BackgroundH.png");
 		
 		screen = 'S';
+		Boss = new Pictures("Boss.png",500,200,3,3,100,100);
+		Gremlin = new Pictures("Gremlin.png", 500,200,2,3,100,100);
+		Goblin = new Pictures("Goblin.png", 500,200,1,3,100,100);
 
 		timer = 0;
 	
@@ -119,7 +125,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 
 						g2d.setColor(Color.RED);
 						g2d.setFont(new Font("Arial", Font.BOLD, 24));
-						g2d.drawString("Score: " + score, 10, 30);
+						g2d.drawString("Magic: " + score, 10, 30);
 						g2d.drawString("Lives: " + lives, 10, 60);
 						break;
 
@@ -268,7 +274,9 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 
 		Graphics g2d = back.createGraphics();
 		g2d.clearRect(0, 0, getSize().width, getSize().height);
+		
 		screen(g2d);
+
 if (screen == 'S'){
 	if(timer % 10 == 0){
 		
@@ -294,6 +302,21 @@ if (screen == 'S'){
 				}
 			}
 		}
+		if (screen == 'G') {
+			if (Goblin.isActive()) {
+				g2d.drawImage(Goblin.image, Goblin.x, Goblin.y, Goblin.width, Goblin.height, null);
+				Goblin.move();
+			}
+			if (Boss.isActive()) {
+				g2d.drawImage(Boss.image, Boss.x, Boss.y, Boss.width, Boss.height, null);
+				Boss.move();
+			}
+			if (Gremlin.isActive()) {
+				g2d.drawImage(Gremlin.image, Gremlin.x, Gremlin.y, Gremlin.width, Gremlin.height, null);
+				Gremlin.move();
+			}
+		}
+		
 
 		twoDgraph.drawImage(back, null, 0, 0);
 	}
@@ -350,7 +373,7 @@ if (screen == 'S'){
 	
 	
 	private void getMagicPositions(Graphics g2d) {
-			if(counter % 600 == 0){
+			if(counter % 200 == 0){
 				int screenWidth = Toolkit.getDefaultToolkit().getScreenSize().width;
 				int padding = 10;
 				int randX = padding + (int)(Math.random() * (screenWidth - 40 - 2 * padding));
@@ -372,6 +395,8 @@ if (screen == 'S'){
 		Rectangle characterRect = new Rectangle(
 				player.getX(), player.getY(), player.getWidth(), player.getHeight());
 
+		checkUltimateAttackCollisions();
+
 		for (int i = 0; i < HealingPositions.size(); i++) {
 			Healing h = HealingPositions.get(i);
 			Rectangle healingRect = new Rectangle(h.getX(), h.getY(), h.getWidth(), h.getHeight());
@@ -379,7 +404,9 @@ if (screen == 'S'){
 			if (characterRect.intersects(healingRect)) {
 				HealingPositions.remove(i);
 				i--;
-				lives++;
+				if (lives < MAX_LIVES) {
+					lives++;
+				}
 			}
 		}
 
@@ -391,7 +418,8 @@ if (screen == 'S'){
 				MagicPositions.remove(i);
 				i--;
 				score++;
-				if (score == 10) {
+				if (score >= 10) {
+					score = 0;
 					startUltimateAttack();
 				}
 			}
@@ -413,6 +441,34 @@ if (screen == 'S'){
 			screen = 'L';
 		}
 	}
+	private void checkUltimateAttackCollisions() {
+		if (!abilityActive) {
+			return;
+		}
+
+		Rectangle attackRect = new Rectangle(
+				abilityX, abilityY, ABILITY_SIZE, ABILITY_SIZE);
+
+		Pictures[] enemies = {Boss, Gremlin, Goblin};
+		for (Pictures enemy : enemies) {
+			if (!enemy.isActive()) {
+				continue;
+			}
+			Rectangle enemyRect = new Rectangle(
+					enemy.x, enemy.y, enemy.width, enemy.height);
+
+			if (attackRect.intersects(enemyRect)) {
+				enemy.setActive(false);
+				abilityActive = false;
+				abilityTriggered = false;
+				break;
+			}
+		}
+
+		if (!Boss.isActive() && !Gremlin.isActive() && !Goblin.isActive()) {
+			screen = 'W';
+		}
+	}
 	private void startUltimateAttack() { //USED AI FOR CHARACTER ABILITY'S WITHIN THE GAME
 		if (!abilityTriggered && selectedAbilityImage != null) {
 			Character player = displayChars.get(0);
@@ -420,6 +476,7 @@ if (screen == 'S'){
 			abilityY = player.getY() - ABILITY_SIZE;
 			abilityTriggered = true;
 			abilityActive = true;
+			score = 0;
 		}
 	}
 
@@ -430,6 +487,7 @@ if (screen == 'S'){
 			abilityY -= ABILITY_SPEED;
 			if (abilityY + ABILITY_SIZE < 0) {
 				abilityActive = false;
+				abilityTriggered = false;
 			} // AI CODE ENDS HERE FOR CHARACTER ABILITY'S WITHIN THE GAME
 		}
 	}
@@ -481,6 +539,9 @@ if (screen == 'S'){
 				selectedAbilityImage = characterAbilityImages[selectedOption];
 				abilityTriggered = false;
 				abilityActive = false;
+				Boss.setActive(true);
+				Gremlin.setActive(true);
+				Goblin.setActive(true);
 				screen = 'G';
 				lives = 5;
 				score = 0;

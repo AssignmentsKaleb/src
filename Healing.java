@@ -8,7 +8,7 @@ public class Healing{
     public Healing(int startX){
         x = startX;
         y = 150;
-        dy = 0;
+        dy = 3;
         width = 40;
         height = 40;
         pic = new ImageIcon("Healing.png");

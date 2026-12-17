@@ -8,7 +8,7 @@ public class Magic{
     public Magic(){
         x = 150;
         y = 150;
-        dy = 9;
+        dy = 12;
         width = 40;
         height = 40;
         pic = new ImageIcon("Magic.png");
@@ -16,7 +16,7 @@ public class Magic{
         public Magic(int xV){
             x = xV;
             y = 150;
-            dy = 9;
+            dy = 12;
             width = 40;
             height = 40;
             pic = new ImageIcon("Magic.png");
