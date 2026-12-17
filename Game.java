@@ -49,7 +49,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 		
 		//This is the music
 		Player p = new Player();
-		p.playmusic("track02.wav"); 
+		p.playmusic("Super Mario.wav"); 
 		
 		this.addMouseListener(this);
 		this.addMouseMotionListener(this);
